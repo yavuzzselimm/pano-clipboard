@@ -46,7 +46,7 @@ open /Applications/Pano.app
 `build.sh` compiles with `swiftc`, assembles the `.app` bundle and signs it ad hoc. Since you built
 it yourself, Gatekeeper won't complain.
 
-To start at login, open the panel and tick **"Girişte başlat"**. If macOS asks for approval, enable
+To start at login, open the panel and tick **Launch at login**. If macOS asks for approval, enable
 Pano under **System Settings › General › Login Items**. Do this from the copy in `/Applications`.
 
 ## Security

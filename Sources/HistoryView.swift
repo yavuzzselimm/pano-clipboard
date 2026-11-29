@@ -23,7 +23,7 @@ struct HistoryView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            TextField("Ara…", text: $query)
+            TextField("Search…", text: $query)
                 .textFieldStyle(.roundedBorder)
                 .focused($searchFocused)
                 .onSubmit(pickSelected)
@@ -34,7 +34,7 @@ struct HistoryView: View {
             Divider()
 
             if filtered.isEmpty {
-                Text(store.items.isEmpty ? "Henüz kopyalanan bir şey yok." : "Eşleşen öğe yok.")
+                Text(store.items.isEmpty ? "Nothing copied yet." : "No matches.")
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
@@ -77,7 +77,7 @@ struct HistoryView: View {
     private var footer: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Toggle("Girişte başlat", isOn: $launchAtLogin)
+                Toggle("Launch at login", isOn: $launchAtLogin)
                     .toggleStyle(.checkbox)
                     .onChange(of: launchAtLogin) { setLaunchAtLogin(launchAtLogin) }
                 Spacer()
@@ -87,9 +87,9 @@ struct HistoryView: View {
                 Text(loginMessage).font(.caption).foregroundStyle(.orange)
             }
             HStack {
-                Button("Geçmişi temizle") { store.clearUnpinned() }
+                Button("Clear history") { store.clearUnpinned() }
                 Spacer()
-                Button("Çık", action: onQuit)
+                Button("Quit", action: onQuit)
             }
         }
         .font(.system(size: 12))
@@ -117,10 +117,10 @@ struct HistoryView: View {
                 try SMAppService.mainApp.unregister()
             }
             loginMessage = SMAppService.mainApp.status == .requiresApproval
-                ? "Sistem Ayarları › Genel › Giriş Öğeleri'nden onay ver."
+                ? "Approve Pano in System Settings › General › Login Items."
                 : nil
         } catch {
-            loginMessage = "Ayarlanamadı: \(error.localizedDescription)"
+            loginMessage = "Could not change setting: \(error.localizedDescription)"
             launchAtLogin = SMAppService.mainApp.status == .enabled
         }
     }
@@ -140,12 +140,12 @@ private struct ClipRow: View {
                 Image(systemName: item.pinned ? "pin.fill" : "pin")
             }
             .buttonStyle(.borderless)
-            .help(item.pinned ? "Sabitlemeyi kaldır" : "Sabitle")
+            .help(item.pinned ? "Unpin" : "Pin")
             Button(action: onDelete) {
                 Image(systemName: "xmark")
             }
             .buttonStyle(.borderless)
-            .help("Sil")
+            .help("Delete")
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 6)
@@ -166,7 +166,7 @@ private struct ClipRow: View {
                     .resizable()
                     .scaledToFit()
                     .frame(maxWidth: 90, maxHeight: 54)
-                Text("Görsel \(Int(image.size.width))×\(Int(image.size.height))")
+                Text("Image \(Int(image.size.width))×\(Int(image.size.height))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
