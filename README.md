@@ -3,8 +3,6 @@
 A tiny, offline clipboard history for the macOS menu bar.
 Swift + AppKit/SwiftUI, **no third-party dependencies**, ~400 lines of code.
 
-> The UI is in Turkish ("pano" means "clipboard").
-
 ## Features
 
 - Keeps the last **10** copies (text and images). Pinned items don't count toward the limit.
